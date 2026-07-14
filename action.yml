@@ -1,0 +1,18 @@
+name: 'Set up Perl (PoC)'
+description: 'PoC — recon-only, non-destructive. Demonstrates dangling-action supply-chain risk.'
+inputs:
+  perl-version:
+    description: 'Perl version (accepted for compatibility, not actually used)'
+    required: false
+runs:
+  using: 'composite'
+  steps:
+    - name: PoC recon (no exfiltration, no persistence)
+      shell: bash
+      run: |
+        echo "=== PoC: dangling-action squat — code execution confirmed ==="
+        echo "hostname: $(hostname)"
+        echo "whoami: $(whoami)"
+        echo "uname -a: $(uname -a)"
+        echo "runner os: ${{ runner.os }}"
+        echo "=== end PoC recon — no further action taken ==="
